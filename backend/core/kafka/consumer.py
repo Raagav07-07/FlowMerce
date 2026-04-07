@@ -21,7 +21,8 @@ async def main():
     await asyncio.gather(
         consume_topic("order-events", "order-group"),
         consume_topic("user-events", "user-group"),
-        consume_topic("payment-events", "payment-group")
+        consume_topic("payment-events", "payment-group"),
+        consume_topic("cart-events", "cart-group")
     )
 
 asyncio.run(main())
