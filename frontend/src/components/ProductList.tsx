@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+
+import { Link, useNavigate } from "react-router-dom";
 
 import type { Product } from "../types/product";
 
-const PRODUCTS_ENDPOINT = "/products";
+const PRODUCTS_ENDPOINT = "/api/products";
 
 function ProductList() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     let isActive = true;
 
@@ -57,7 +58,20 @@ function ProductList() {
       <header className="catalog-header">
         <p className="kicker">AI Commerce Platform</p>
         <h1>Product Catalog</h1>
-        <p className="subtitle">Live from the backend endpoint: /products</p>
+        <p className="subtitle">
+          Live from the backend endpoint: /api/products
+        </p>
+        <div className="catalog-actions">
+          <button
+            className="btn buy"
+            onClick={() => navigate("/recommendations")}
+          >
+            Recommendations
+          </button>
+          <button className="btn cart" onClick={() => navigate("/cart")}>
+            Cart
+          </button>
+        </div>
       </header>
 
       {isLoading && <p className="state loading">Loading products...</p>}
@@ -67,7 +81,7 @@ function ProductList() {
           <h2>Could not load products</h2>
           <p>{error}</p>
           <p className="hint">
-            Make sure backend is running and /products is reachable.
+            Make sure backend is running and /api/products is reachable.
           </p>
         </section>
       )}

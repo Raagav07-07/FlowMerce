@@ -1,0 +1,6 @@
+CART_EVENTS_TOPIC = "cart-events"
+ORDER_EVENTS_TOPIC = "order-events"
+USER_EVENTS_TOPIC = "user-events"
+PAYMENT_EVENTS_TOPIC = "payment-events"
+AGENT_TASKS_TOPIC = "agent.tasks.v1"
+AGENT_ACTIONS_TOPIC = "agent.actions.v1"

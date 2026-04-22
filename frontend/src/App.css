@@ -242,6 +242,13 @@
   gap: 0.6rem;
 }
 
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
 .btn {
   border: 0;
   padding: 0.62rem 1rem;
@@ -260,6 +267,83 @@
 .btn.cart {
   background: #005f73;
   color: #fff;
+}
+
+.recommendations-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.recommendations-timestamp {
+  font-size: 0.85rem;
+  color: #4f4a43;
+}
+
+.recommendations-grid {
+  max-width: 62rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.recommendation-card {
+  border-radius: 1rem;
+  background: #fffdf8;
+  border: 1px solid #ddd4bd;
+  box-shadow: 0 10px 24px rgba(30, 41, 59, 0.08);
+  padding: 1rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.recommendation-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(0, 95, 115, 0.15);
+  color: #005f73;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.recommendations-context {
+  max-width: 62rem;
+  margin: 2rem auto 0;
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  background: #fffdf8;
+  border: 1px solid #ddd4bd;
+  box-shadow: 0 10px 24px rgba(30, 41, 59, 0.08);
+  text-align: left;
+}
+
+.context-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .context-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .btn.ghost {

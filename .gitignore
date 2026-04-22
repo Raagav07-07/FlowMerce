@@ -3,3 +3,4 @@ node_modules
 commands_kafka.txt 
 __pycache__
 plan.md
+.env

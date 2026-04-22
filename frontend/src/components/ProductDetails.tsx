@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import type { Product } from "../types/product";
 
-const PRODUCTS_ENDPOINT = "/products";
+const PRODUCTS_ENDPOINT = "/api/products";
 
 function ProductDetails() {
   const { productId } = useParams();
@@ -59,8 +59,37 @@ function ProductDetails() {
       isActive = false;
     };
   }, [productId]);
-
-  const sendAction = async (endpoint: "/orders" | "/add/cart") => {
+  const addToCart = async () => {
+    if (!product) {
+      return;
+    }
+    setActionMessage(null);
+    try {
+      console.log(product.id);
+      const response = await fetch("/api/cart/items", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          user_id: 101,
+          product_id: product.id,
+          quantity: 1,
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        throw new Error(
+          payload.detail ?? `Request failed with status ${response.status}`,
+        );
+      }
+      setActionMessage(payload.status ?? "Product added to cart");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Unknown error";
+      setActionMessage(`Failed to add to cart: ${message}`);
+    }
+  };
+  const sendAction = async (endpoint: "/api/orders" | "/api/add/cart") => {
     if (!product) {
       return;
     }
@@ -149,14 +178,14 @@ function ProductDetails() {
               <button
                 type="button"
                 className="btn buy"
-                onClick={() => void sendAction("/orders")}
+                onClick={() => void sendAction("/api/orders")}
               >
                 Buy Now
               </button>
               <button
                 type="button"
                 className="btn cart"
-                onClick={() => void sendAction("/add/cart")}
+                onClick={() => void addToCart()}
               >
                 Add to Cart
               </button>
